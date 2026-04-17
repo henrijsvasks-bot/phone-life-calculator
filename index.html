@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="lv">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Life in Hours</title>
+  <title>Tava dzīve stundās</title>
   <style>
     :root {
       --gold: #C9A84C;
@@ -399,44 +399,44 @@
      MAIN CALCULATOR
      ════════════════════════════════════════════ -->
 <div class="main">
-  <h1>Your Life in Hours</h1>
-  <p class="subtitle">What could you achieve with the time you spend scrolling?</p>
+  <h1>Tava dzīve stundās</h1>
+  <p class="subtitle">Ko tu varētu paveikt ar laiku, ko pavadi telefonā?</p>
   <hr class="divider">
 
   <div class="input-row">
     <div class="input-group">
-      <label>Your Age</label>
+      <label>Tavs vecums</label>
       <input type="number" id="age" min="5" max="100" value="25">
     </div>
     <div class="input-group">
-      <label>Daily Phone Hours</label>
+      <label>Telefona laiks dienā (h)</label>
       <input type="number" id="phone" min="0.5" max="24" step="0.5" value="4">
     </div>
     <div class="input-group">
-      <label>Life Expectancy</label>
+      <label>Paredzamais mūža ilgums</label>
       <input type="number" id="life" min="40" max="120" value="80">
     </div>
   </div>
 
-  <button class="calc-btn" onclick="calculate()">Calculate My Life in Hours</button>
+  <button class="calc-btn" onclick="calculate()">Aprēķināt manu dzīvi stundās</button>
 
   <div class="result" id="result">
     <div class="result-card">
-      <div class="result-label">You will spend the equivalent of</div>
+      <div class="result-label">Tu pavadīsi ekvivalentu</div>
       <div class="result-num" id="rYears">0</div>
-      <div class="result-unit">years of your remaining life on your phone</div>
+      <div class="result-unit">gadiem no savas atlikušās dzīves telefonā</div>
       <div class="result-sub" id="rDetail"></div>
     </div>
 
     <hr class="divider">
-    <div class="comp-title">Instead, with those hours you could have&hellip;</div>
+    <div class="comp-title">Tā vietā ar šīm stundām tu varētu&hellip;</div>
     <div class="comp-grid" id="compGrid"></div>
 
     <div class="motto">Pro Patria &middot; Iustitia &middot; Honore</div>
   </div>
 
   <div class="qr-wrap" id="qrWrap">
-    <div class="qr-label">Share this calculator</div>
+    <div class="qr-label">Dalīties ar kalkulatoru</div>
     <div id="qrcode"></div>
     <div class="qr-url" id="qrUrl"></div>
   </div>
@@ -722,16 +722,16 @@
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 <script>
 const ACTIVITIES = [
-  { name: "Earn a bachelor's degree",        hours: 3840,  icon: "🎓", unit: "degrees" },
-  { name: "Reach fluency in a language",     hours: 500,   icon: "🗣️", unit: "languages" },
-  { name: "Read books",                      hours: 8,     icon: "📖", unit: "books" },
-  { name: "Train for & run a marathon",      hours: 120,   icon: "🏃", unit: "marathons" },
-  { name: "Learn guitar (beginner → good)",  hours: 300,   icon: "🎸", unit: "times over" },
-  { name: "Write a novel",                   hours: 480,   icon: "✍️", unit: "novels" },
-  { name: "Walk around the Earth",           hours: 8760,  icon: "🌍", unit: "times around" },
-  { name: "Volunteer to change a community", hours: 10000, icon: "🤝", unit: "community projects" },
-  { name: "Build a startup",                 hours: 14000, icon: "🚀", unit: "startups" },
-  { name: "Sleep an extra hour/night",       hours: 29200, icon: "😴", unit: "lifetimes of extra sleep" },
+  { name: "Iegūt bakalaura grādu",                   hours: 3840,  icon: "🎓", unit: "bakalaura grādi" },
+  { name: "Apgūt svešvalodu līdz brīvai sarunai",    hours: 500,   icon: "🗣️", unit: "valodas" },
+  { name: "Izlasīt grāmatas",                        hours: 8,     icon: "📖", unit: "grāmatas" },
+  { name: "Sagatavoties un noskriet maratonu",        hours: 120,   icon: "🏃", unit: "maratoni" },
+  { name: "Iemācīties ģitāru (no iesācēja uz labu)", hours: 300,   icon: "🎸", unit: "reizes" },
+  { name: "Uzrakstīt romānu",                        hours: 480,   icon: "✍️", unit: "romāni" },
+  { name: "Apstaigāt Zemi",                          hours: 8760,  icon: "🌍", unit: "reizes apkārt" },
+  { name: "Brīvprātīgi mainīt kopienu",              hours: 10000, icon: "🤝", unit: "kopienu projekti" },
+  { name: "Uzbūvēt uzņēmumu no nulles",              hours: 14000, icon: "🚀", unit: "uzņēmumi" },
+  { name: "Gulēt stundu vairāk katru nakti",         hours: 29200, icon: "😴", unit: "papildu miega mūži" },
 ];
 
 function calculate() {
@@ -745,7 +745,7 @@ function calculate() {
 
   document.getElementById('rYears').textContent = totalYears.toFixed(1);
   document.getElementById('rDetail').textContent =
-    `${Math.round(totalHours).toLocaleString()} hours · ${remaining} years remaining · ${phone}h/day`;
+    `${Math.round(totalHours).toLocaleString()} stundas · ${remaining} gadi atlikuši · ${phone}h/dienā`;
 
   const grid = document.getElementById('compGrid');
   grid.innerHTML = '';
@@ -759,7 +759,7 @@ function calculate() {
       unit  = `× ${a.unit}`;
     } else {
       count = Math.round(n * 100) + '%';
-      unit  = 'of the way there';
+      unit  = 'no ceļa';
     }
 
     const el = document.createElement('div');
