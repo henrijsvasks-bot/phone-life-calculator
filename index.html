@@ -719,7 +719,7 @@
 <!-- ════════════════════════════════════════════
      SCRIPTS
      ════════════════════════════════════════════ -->
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 const ACTIVITIES = [
   { name: "Iegūt bakalaura grādu",                   hours: 3840,  icon: "🎓", unit: "bakalaura grādi" },
@@ -780,14 +780,14 @@ window.addEventListener('load', () => {
   const url = location.href;
   if (url.startsWith('http')) {
     document.getElementById('qrUrl').textContent = url;
-    QRCode.toCanvas(
-      Object.assign(document.createElement('canvas'), {}),
-      url,
-      { width: 140, margin: 1, color: { dark: '#1a1a1a', light: '#F5F0E4' } },
-      (err, canvas) => {
-        if (!err) document.getElementById('qrcode').appendChild(canvas);
-      }
-    );
+    new QRCode(document.getElementById('qrcode'), {
+      text: url,
+      width: 160,
+      height: 160,
+      colorDark: '#1a1a1a',
+      colorLight: '#F5F0E4',
+      correctLevel: QRCode.CorrectLevel.M
+    });
   } else {
     document.getElementById('qrWrap').style.display = 'none';
   }
